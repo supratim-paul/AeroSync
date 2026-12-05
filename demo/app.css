@@ -1,6 +1,6 @@
-@font-face{font-family:Poppins;src:url(/fonts/Poppins-Regular.ttf);font-weight:400}
-@font-face{font-family:Poppins;src:url(/fonts/Poppins-Medium.ttf);font-weight:500}
-@font-face{font-family:Poppins;src:url(/fonts/Poppins-Bold.ttf);font-weight:600 700}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Bold.ttf);font-weight:600 700}
 :root{--base:#000;--card:#181818;--raised:#1f1f1f;--line:#313131;--text:#fff;--muted:#a8a8a8;
 --ok:#5fd39a;--warn:#ffc457;--bad:#ff6b6b;--accent:#7cc4ff;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0;font-style:normal}
