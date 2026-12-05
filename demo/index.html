@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AeroSync dashboard</title>
+<meta name="description" content="Local dashboard for AeroSync environmental and hazard monitoring.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="AeroSync dashboard">
+<meta property="og:description" content="Local environmental and hazard monitoring.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<a class="skip button-sm" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand title-3" href="#top">AeroSync</a>
+  <nav id="menu" aria-label="Dashboard sections">
+    <a class="title-4" href="#live">Live</a>
+    <a class="title-4" href="#health">Health</a>
+    <a class="title-4" href="#analytics">Analytics</a>
+    <a class="title-4" href="#alerts">Alerts</a>
+    <a class="title-4" href="#applications">Applications</a>
+    <a class="title-4" href="#wifi">WiFi</a>
+    <a class="title-4" href="#system">System</a>
+  </nav>
+  <span id="conn" class="pill caption-3" role="status">Connecting</span>
+  <button id="toggle" class="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<main id="main">
+  <section id="top" class="hero">
+    <h1 class="heading-1">Every sensor,<br>one local screen</h1>
+    <p class="body-3 muted">Live readings, hazard alerts and history from your AeroSync device,<br class="wide-only"> stored on your own computer.</p>
+    <div class="actions">
+      <a id="report" class="btn primary button-md" href="/api/report.pdf?range=24h" download><span data-icon="down"></span>Print / Save PDF</a>
+      <button id="sound" class="btn button-md"><span data-icon="bell"></span>Enable alert sound</button>
+    </div>
+    <div id="banner" class="banner title-3" role="status" aria-live="polite">Connecting to the server</div>
+    <div id="summary" class="summary"></div>
+  </section>
+
+  <section id="live" class="reveal">
+    <h2 class="heading-3">LIVE SENSOR MONITORING</h2>
+    <p class="body-3 muted">Current values only. MQ sensors report raw counts from 0 to 4095, not ppm.</p>
+    <div id="cards" class="grid">
+      <div class="card skeleton"></div><div class="card skeleton"></div><div class="card skeleton"></div>
+      <div class="card skeleton"></div><div class="card skeleton"></div><div class="card skeleton"></div>
+    </div>
+  </section>
+
+  <section id="health" class="reveal">
+    <h2 class="heading-3">Sensor health</h2>
+    <p class="body-3 muted">Checked against the last minute of real readings.</p>
+    <div class="actions"><button id="check" class="btn primary button-md"><span data-icon="check"></span>Check sensors</button></div>
+    <p id="checkNote" class="caption-2 muted" role="status"></p>
+    <div id="healthList" class="grid"></div>
+    <div class="grid wide">
+      <form id="recalForm" class="card" novalidate>
+        <h3 class="title-1">Recalibrate sensors</h3>
+        <p class="body-6 muted">Do this only in fresh, clean air. The current readings become the new reference.</p>
+        <label class="title-4" for="rpin">Dashboard PIN</label>
+        <input id="rpin" name="pin" class="body-3" type="password" inputmode="numeric" maxlength="6" required>
+        <button class="btn button-md">Recalibrate now</button>
+        <p id="recalMsg" class="caption-1" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="analytics" class="reveal">
+    <h2 class="heading-3">SENSOR ANALYTICS &amp; HISTORY</h2>
+    <p class="body-3 muted">Trends from the local database. Gaps mean no data was received.</p>
+    <div class="actions" role="group" aria-label="Time range">
+      <div class="segment">
+      <button class="btn button-sm range" data-range="live">Live</button>
+      <button class="btn button-sm range" data-range="1h" aria-pressed="true">Last hour</button>
+      <button class="btn button-sm range" data-range="24h">24 hours</button>
+      <button class="btn button-sm range" data-range="7d">7 days</button>
+      </div>
+      <a id="csv" class="btn button-sm" href="/api/export.csv?range=1h" download>Download CSV</a>
+    </div>
+    <p id="rangeNote" class="caption-2 muted"></p>
+    <div id="charts" class="grid wide"></div>
+  </section>
+
+  <section id="alerts" class="reveal">
+    <h2 class="heading-3">Alert history</h2>
+    <p class="body-3 muted">Active alerts first, then the past seven days.</p>
+    <div id="events" class="list"></div>
+  </section>
+
+  <section id="applications" class="reveal">
+    <h2 class="heading-3">Applications</h2>
+    <div class="grid">
+      <article class="card"><span class="icon" data-icon="home"></span><h3 class="title-1">Home LPG awareness</h3><p class="body-6 muted">The installed MQ2 responds to LPG and smoke. Use it as an extra indicator beside a certified detector.</p></article>
+      <article class="card"><span class="icon" data-icon="factory"></span><h3 class="title-1">Industrial gas monitoring</h3><p class="body-6 muted">A demonstration of threshold alerts for hazardous gas areas. Industrial use needs certified, calibrated hardware.</p></article>
+      <article class="card"><span class="icon" data-icon="leaf"></span><h3 class="title-1">Air quality observation</h3><p class="body-6 muted">Temperature, humidity and relative gas levels over time show how a room changes.</p></article>
+    </div>
+    <div class="card planned">
+      <span class="pill wait caption-3">Not installed</span>
+      <h3 class="heading-5">Planned Hardware Expansion / Future Detection Capabilities</h3>
+      <p class="body-3 muted">An MQ135 sensor, which uses a tin dioxide (SnO₂) sensing layer, could extend AeroSync to the gases below. It is not fitted today, so no readings exist for them.</p>
+      <ul class="chips body-5"><li>Ammonia (NH₃)</li><li>Benzene</li><li>Smoke</li><li>Alcohol</li><li>Nitrogen oxides (NOₓ)</li><li>Relative CO₂ levels</li></ul>
+      <p class="caption-2 muted">This needs an MQ135 or other suitable sensors, wiring, firmware support and calibration. MQ type sensors react to several gases at once and cannot identify one on their own.</p>
+    </div>
+  </section>
+
+  <section id="wifi" class="reveal">
+    <h2 class="heading-3">WI-FI SETTINGS</h2>
+    <div class="grid wide">
+      <div class="card"><h3 class="title-1">Current connection</h3><dl id="wifiNow" class="rows body-6"></dl></div>
+      <form id="wifiForm" class="card" novalidate>
+        <h3 class="title-1">Change network</h3>
+        <label class="title-4" for="ssid">Network name (2.4 GHz)</label>
+        <input id="ssid" name="ssid" class="body-3" maxlength="32" autocomplete="off" required>
+        <label class="title-4" for="password">Password</label>
+        <input id="password" name="password" class="body-3" type="password" maxlength="63" autocomplete="new-password">
+        <label class="title-4" for="pin">Dashboard PIN</label>
+        <input id="pin" name="pin" class="body-3" type="password" inputmode="numeric" maxlength="6" required>
+        <button class="btn primary button-md"><span data-icon="wifi"></span>Save and reconnect</button>
+        <p id="wifiMsg" class="caption-1" role="status"></p>
+        <p class="caption-2 muted">The server computer must be reachable on the new network, otherwise the device returns to the old one. For a new location, join the AeroSyncSetup hotspot and open 192.168.4.1.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="system" class="reveal">
+    <h2 class="heading-3">System status</h2>
+    <div class="grid">
+      <div class="card"><h3 class="title-1">Device and database</h3><dl id="sys" class="rows body-6"></dl></div>
+    </div>
+  </section>
+</main>
+
+<footer class="caption-2 muted">
+  <p>Prototype for observation only. Not a certified CO, gas or fire alarm.</p>
+  <p><a href="/privacy.html">Privacy policy</a> <a href="/terms.html">Terms</a></p>
+</footer>
+
+<dialog id="popup" aria-labelledby="popTitle">
+  <h2 id="popTitle" class="heading-4">Danger detected</h2>
+  <div id="popList" class="list"></div>
+  <p id="popNote" class="caption-1" role="status"></p>
+  <button id="stop" class="btn danger button-lg">STOP ALERT</button>
+  <button id="dismiss" class="btn button-sm">Close and keep the device buzzer on</button>
+</dialog>
+<script src="/icons.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

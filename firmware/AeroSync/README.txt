@@ -1,0 +1,1 @@
+Use net_standalone.h (included by AeroSync.ino). Arduino libraries: Adafruit DHT, Adafruit Unified Sensor, ArduinoJson. Upload ../data to ESP32 LittleFS before uploading the sketch. See ../../README_STANDALONE.md.
