@@ -1,6 +1,6 @@
 # AeroSync — ESP32-only dashboard build
 
-This folder is the standalone build made from the supplied AeroSync v2 project. The dashboard's original HTML, CSS, icons, fonts and browser-side interactions are retained. The ESP32 serves them directly; no Python server or PC is required.
+This folder is the standalone build made from the supplied AeroSync project. The dashboard's original HTML, CSS, icons, fonts and browser-side interactions are retained. The ESP32 serves them directly; no Python server or PC is required.
 
 ## What is retained
 - Original dashboard layout and styling
